@@ -1,0 +1,89 @@
+Basketball Play Animator
+
+This extension turns the animator into a coach's whiteboard. Users write draw
+code that sketches a basketball play, and the app animates it step by step:
+the court appears, the players take their spots, and then each action (a
+dribble, a pass, a screen, a shot) is drawn in order, the way a coach would
+draw a play with a marker.
+
+NEW SHAPES
+
+Each new shape can be used anywhere a Line can be used today: inside
+Path(shape, start, end, thickness). Coordinates are the same as for Line: the
+canvas is 1000 units wide, (0, 0) is the centre, and y grows downward.
+
+- Court
+  A half court drawn from one call, with no arguments. The baseline runs
+  along the top of the canvas and the half-court line along the bottom. It
+  draws the sideline and baseline outline, the key (paint), the free-throw
+  circle, the three-point arc (with its straight corner sections), the
+  backboard, and the hoop, which is always at Point(0, -330). The court is
+  drawn in a muted colour so the play stands out on top of it.
+
+- Player(position, label)
+  A circle centred at position with a short label written inside it, such as
+  "1" or "X2". The circle is traced around like a pen stroke, and the label
+  appears once the circle is complete.
+
+- Dribble(start, end)
+  A zigzag line from start to end, like the squiggle coaches use for a
+  dribble. The zigzag stays the same size however long the dribble is.
+
+- Pass(start, end)
+  A dashed straight line from start to end, ending in a small arrowhead at
+  end so the direction of the pass is clear.
+
+- Screen(start, end)
+  A solid straight line from start to end that finishes in a short bar
+  perpendicular to it, like the letter T on its side. The line shows the
+  screener's path and the bar shows where they plant to set the screen.
+
+- Shot(start, hoop)
+  A curved parabolic arc from the shooter at start to the hoop. The arc
+  always bends upward (toward the top of the canvas, over the court) like the
+  flight of the ball, and it rises higher for longer shots.
+
+OFFENSE AND DEFENSE COLOURS
+
+Paths are drawn in the offense colour (gold) unless they are wrapped in
+Defense(path), which draws them in the defense colour (red). This works for
+any shape, so defenders, their movements, and their labels can all be told
+apart from the offense. Court always uses its own muted colour.
+
+TIMING
+
+Every shape uses the existing Path timing. start and end are times in tenths
+of a second: nothing is shown before start, the shape is revealed smoothly
+from beginning to end between start and end, and it stays fully drawn
+afterward. As today, a path with end <= start appears complete at once. A
+dribble reveals along its zigzag, a pass reveals dash by dash, a screen
+draws its line and then its bar, and a shot traces its arc from the shooter
+to the rim, so ordering the start and end times orders the play. Thickness
+sets the stroke width of every shape, including the circle around a player.
+The shape_slider still works: for example, it can move a player or change
+where the shot is taken from.
+
+EXAMPLE PLAY
+
+Player 1 brings the ball up and dribbles to the left wing, passes across to
+player 3 on the right wing, player 2 comes up from the block to set a screen
+on 3's defender (X3), and 3 shoots over the screen.
+
+fn draw(shape_slider: Int) -> List(Path) {
+  let hoop = Point(0, -330)
+  [
+    Path(Court, 0, 10, 2),
+    Path(Player(Point(0, 250), "1"), 10, 14, 3),
+    Path(Player(Point(150, -250), "2"), 10, 14, 3),
+    Path(Player(Point(300, 50), "3"), 10, 14, 3),
+    Defense(Path(Player(Point(250, -40), "X3"), 14, 18, 3)),
+    Path(Dribble(Point(0, 250), Point(-250, 50)), 20, 35, 3),
+    Path(Pass(Point(-250, 50), Point(300, 50)), 35, 42, 3),
+    Path(Screen(Point(150, -250), Point(230, -90)), 42, 52, 3),
+    Path(Shot(Point(300, 50), hoop), 55, 65, 3),
+  ]
+}
+
+In about seven seconds this draws the court, places the three offensive
+players and the defender, then plays out the dribble, the pass, the screen,
+and finally the shot arcing into the hoop.

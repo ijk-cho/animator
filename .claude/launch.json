@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "animator",
+      "runtimeExecutable": "gleam",
+      "runtimeArgs": ["dev"],
+      "port": 8000
+    },
+    {
+      "name": "animator-attach",
+      "url": "http://localhost:8000"
+    }
+  ]
+}
