@@ -11,6 +11,21 @@ pub type Point {
 
 pub type Shape {
   Line(start: Point, end: Point)
+  // ── Basketball play shapes (see extension.txt and play.gleam) ──
+  // A half court with its hoop at (0, -330).
+  Court
+  // A circle at position with number written inside it.
+  Player(position: Point, number: Int)
+  // Any shape, drawn in the defense colour (and a Player's number gets an X).
+  Defense(shape: Shape)
+  // A zigzag from start to end.
+  Dribble(start: Point, end: Point)
+  // A dashed line from start to end with an arrowhead at end.
+  Pass(start: Point, end: Point)
+  // A line from start to end finished by a bar across it at end, like a T.
+  Screen(start: Point, end: Point)
+  // A parabolic arc from the shooter at start to hoop.
+  Shot(start: Point, hoop: Point)
 }
 
 pub type Path {

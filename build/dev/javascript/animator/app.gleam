@@ -23,7 +23,7 @@ import shape.{type Path}
 
 /// Your app's public address, once you've deployed it in Problem 13, such as
 /// "https://your-username.github.io/animator/".
-pub const public_url = ""
+pub const public_url = "https://ijk-cho.github.io/animator/"
 
 /// Set to True if you would like your app's URL included in the course gallery.
 pub const include_app_in_gallery = False
@@ -37,8 +37,13 @@ pub const include_video_in_gallery = False
 /// The code a new drawing starts with.
 const default_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(Point(0, 0), Point(100, 100)), 0, 10, 2)]\n}\n"
 
-/// The stroke colour of every path.
-const path_color = "#e8d8b0"
+/// The colours paths are drawn in: the offense (and every plain Line), the
+/// defense, and the court.
+const colors = render.Colors(
+  offense: "#e8d8b0",
+  defense: "#ff6b6b",
+  court: "#4a5a8a",
+)
 
 /// The shape slider's range and starting value, passed to draw.
 const shape_min = 0
@@ -233,7 +238,7 @@ fn parse_number(text: String) -> Result(Float, Nil) {
 fn show_drawing(paths: List(Path)) -> Effect(Msg) {
   effect.from(fn(_dispatch) {
     paths
-    |> list.map(render.render_path(_, path_color))
+    |> list.flat_map(render.render_paths(_, colors))
     |> render.set_drawing
   })
 }

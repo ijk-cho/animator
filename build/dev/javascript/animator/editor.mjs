@@ -111,6 +111,49 @@ function ref_group(title, entries) {
   );
 }
 
+function play_shapes() {
+  return listPrepend(
+    new RefEntry(
+      "Court",
+      "a half court, baseline at the top, with the hoop at Point(0, -330)",
+    ),
+    listPrepend(
+      new RefEntry(
+        "Player(position: Point, number: Int)",
+        "a circle with the player's number written inside",
+      ),
+      listPrepend(
+        new RefEntry("Dribble(start: Point, end: Point)", "a zigzag line"),
+        listPrepend(
+          new RefEntry(
+            "Pass(start: Point, end: Point)",
+            "a dashed line with an arrowhead at `end`",
+          ),
+          listPrepend(
+            new RefEntry(
+              "Screen(start: Point, end: Point)",
+              "a line ending in a bar across it, like a T",
+            ),
+            listPrepend(
+              new RefEntry(
+                "Shot(start: Point, hoop: Point)",
+                "an arc from the shooter to the hoop",
+              ),
+              listPrepend(
+                new RefEntry(
+                  "Defense(shape)",
+                  "draws `shape` in the defense colour; a Player's number gets an X",
+                ),
+                $List$Empty$const,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 function functions() {
   return listPrepend(
     new RefEntry(
@@ -165,8 +208,11 @@ function view_reference_panel() {
             listPrepend(
               ref_group("Functions", functions()),
               listPrepend(
-                ref_group("Lists", list_functions()),
-                $List$Empty$const,
+                ref_group("Basketball plays", play_shapes()),
+                listPrepend(
+                  ref_group("Lists", list_functions()),
+                  $List$Empty$const,
+                ),
               ),
             ),
           ),

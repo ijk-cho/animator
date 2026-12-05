@@ -87,6 +87,38 @@ fn functions() -> List(RefEntry) {
   ]
 }
 
+// The basketball play shapes (the extension; see extension.txt). Each goes
+// inside Path(shape, start, end, thickness), like Line.
+fn play_shapes() -> List(RefEntry) {
+  [
+    RefEntry(
+      "Court",
+      "a half court, baseline at the top, with the hoop at Point(0, -330)",
+    ),
+    RefEntry(
+      "Player(position: Point, number: Int)",
+      "a circle with the player's number written inside",
+    ),
+    RefEntry("Dribble(start: Point, end: Point)", "a zigzag line"),
+    RefEntry(
+      "Pass(start: Point, end: Point)",
+      "a dashed line with an arrowhead at `end`",
+    ),
+    RefEntry(
+      "Screen(start: Point, end: Point)",
+      "a line ending in a bar across it, like a T",
+    ),
+    RefEntry(
+      "Shot(start: Point, hoop: Point)",
+      "an arc from the shooter to the hoop",
+    ),
+    RefEntry(
+      "Defense(shape)",
+      "draws `shape` in the defense colour; a Player's number gets an X",
+    ),
+  ]
+}
+
 // The gleam/list functions the language supports, under their real names. A
 // fn(...) below is any function: a fn(x) { ... } written on the spot, a
 // helper's name, or a capture like add(1, _).
@@ -120,6 +152,7 @@ fn view_reference_panel() -> Element(msg) {
     html.div([attr.class("reference-body")], [
       ref_group("Inputs", inputs()),
       ref_group("Functions", functions()),
+      ref_group("Basketball plays", play_shapes()),
       ref_group("Lists", list_functions()),
     ]),
   ])

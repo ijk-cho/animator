@@ -118,11 +118,16 @@ export const Msg$isToggleCode = (value) => value instanceof ToggleCode;
 const shape_start = 10;
 
 /**
- * The stroke colour of every path.
+ * The colours paths are drawn in: the offense (and every plain Line), the
+ * defense, and the court.
  * 
  * @ignore
  */
-const path_color = "#e8d8b0";
+const colors = /* @__PURE__ */ new $render.Colors(
+  "#e8d8b0",
+  "#ff6b6b",
+  "#4a5a8a",
+);
 
 /**
  * The code a new drawing starts with.
@@ -156,7 +161,7 @@ const shape_min = 0;
  * Your app's public address, once you've deployed it in Problem 13, such as
  * "https://your-username.github.io/animator/".
  */
-export const public_url = "";
+export const public_url = "https://ijk-cho.github.io/animator/";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
@@ -177,9 +182,9 @@ function show_drawing(paths) {
   return $effect.from(
     (_) => {
       let _pipe = paths;
-      let _pipe$1 = $list.map(
+      let _pipe$1 = $list.flat_map(
         _pipe,
-        (_capture) => { return $render.render_path(_capture, path_color); },
+        (_capture) => { return $render.render_paths(_capture, colors); },
       );
       return $render.set_drawing(_pipe$1);
     },
@@ -699,15 +704,15 @@ export function main() {
       "let_assert",
       FILEPATH,
       "app",
-      403,
+      408,
       "main",
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 13468,
-        end: 13517,
-        pattern_start: 13479,
-        pattern_end: 13484
+        start: 13639,
+        end: 13688,
+        pattern_start: 13650,
+        pattern_end: 13655
       }
     )
   }

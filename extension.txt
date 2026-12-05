@@ -9,21 +9,25 @@ draw a play with a marker.
 NEW SHAPES
 
 Each new shape can be used anywhere a Line can be used today: inside
-Path(shape, start, end, thickness). Coordinates are the same as for Line: the
-canvas is 1000 units wide, (0, 0) is the centre, and y grows downward.
+Path(shape, start, end, thickness). Point, Line, and Path work exactly as
+before. Coordinates are the same as for Line: the canvas is 1000 units wide, (0, 0) is the centre, and y grows downward.
 
 - Court
-  A half court drawn from one call, with no arguments. The baseline runs
-  along the top of the canvas and the half-court line along the bottom. It
+  A half court drawn from one call, with no arguments:
+  Path(Court, 0, 10, 2). The baseline runs along the top of the canvas and
+  the half-court line along the bottom. It
   draws the sideline and baseline outline, the key (paint), the free-throw
   circle, the three-point arc (with its straight corner sections), the
   backboard, and the hoop, which is always at Point(0, -330). The court is
   drawn in a muted colour so the play stands out on top of it.
 
-- Player(position, label)
-  A circle centred at position with a short label written inside it, such as
-  "1" or "X2". The circle is traced around like a pen stroke, and the label
-  appears once the circle is complete.
+- Player(position, number)
+  A circle centred at position with the player's number written inside it,
+  such as 1 or 23. (The draw language has integers but no strings, so labels
+  are numbers.) The circle is traced around like a pen stroke, and then the
+  number is written in, stroke by stroke, like handwriting. A defending
+  player's number gets an X in front of it, so a defender numbered 2 shows
+  "X2", the usual whiteboard notation.
 
 - Dribble(start, end)
   A zigzag line from start to end, like the squiggle coaches use for a
@@ -39,16 +43,18 @@ canvas is 1000 units wide, (0, 0) is the centre, and y grows downward.
   screener's path and the bar shows where they plant to set the screen.
 
 - Shot(start, hoop)
-  A curved parabolic arc from the shooter at start to the hoop. The arc
-  always bends upward (toward the top of the canvas, over the court) like the
-  flight of the ball, and it rises higher for longer shots.
+  A curved parabolic arc from the shooter at start to the hoop, like the
+  flight of the ball. It bows out to the side of the straight line that faces
+  the baseline (to the left for a shot from straight in front of the hoop),
+  by about a seventh of the shot's length, so longer shots bow further.
 
 OFFENSE AND DEFENSE COLOURS
 
-Paths are drawn in the offense colour (gold) unless they are wrapped in
-Defense(path), which draws them in the defense colour (red). This works for
-any shape, so defenders, their movements, and their labels can all be told
-apart from the offense. Court always uses its own muted colour.
+Shapes are drawn in the offense colour (gold) unless they are wrapped in
+Defense(shape), which draws them in the defense colour (red), for example
+Path(Defense(Player(Point(250, -40), 3)), 14, 18, 3). This works for any
+shape, so defenders and their movements can be told apart from the offense.
+Court always uses its own muted blue.
 
 TIMING
 
@@ -60,8 +66,10 @@ dribble reveals along its zigzag, a pass reveals dash by dash, a screen
 draws its line and then its bar, and a shot traces its arc from the shooter
 to the rim, so ordering the start and end times orders the play. Thickness
 sets the stroke width of every shape, including the circle around a player.
-The shape_slider still works: for example, it can move a player or change
-where the shot is taken from.
+Each piece of a shape (each dash of a pass, each part of the court, each
+stroke of a number) is drawn in turn within the path's window, at a steady
+pen speed. The shape_slider still works: for example, it can move a player
+or change where the shot is taken from.
 
 EXAMPLE PLAY
 
@@ -73,10 +81,10 @@ fn draw(shape_slider: Int) -> List(Path) {
   let hoop = Point(0, -330)
   [
     Path(Court, 0, 10, 2),
-    Path(Player(Point(0, 250), "1"), 10, 14, 3),
-    Path(Player(Point(150, -250), "2"), 10, 14, 3),
-    Path(Player(Point(300, 50), "3"), 10, 14, 3),
-    Defense(Path(Player(Point(250, -40), "X3"), 14, 18, 3)),
+    Path(Player(Point(0, 250), 1), 10, 14, 3),
+    Path(Player(Point(150, -250), 2), 10, 14, 3),
+    Path(Player(Point(300, 50), 3), 10, 14, 3),
+    Path(Defense(Player(Point(250, -40), 3)), 14, 18, 3),
     Path(Dribble(Point(0, 250), Point(-250, 50)), 20, 35, 3),
     Path(Pass(Point(-250, 50), Point(300, 50)), 35, 42, 3),
     Path(Screen(Point(150, -250), Point(230, -90)), 42, 52, 3),

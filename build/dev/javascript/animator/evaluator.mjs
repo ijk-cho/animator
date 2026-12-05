@@ -348,7 +348,58 @@ export const constructors = /* @__PURE__ */ listPrepend(
           ),
         ),
       ],
-      $List$Empty$const,
+      listPrepend(
+        ["Court", $List$Empty$const],
+        listPrepend(
+          [
+            "Player",
+            /* @__PURE__ */ listPrepend(
+              "position",
+              listPrepend("number", $List$Empty$const),
+            ),
+          ],
+          listPrepend(
+            ["Defense", /* @__PURE__ */ listPrepend("shape", $List$Empty$const)],
+            listPrepend(
+              [
+                "Dribble",
+                /* @__PURE__ */ listPrepend(
+                  "start",
+                  listPrepend("end", $List$Empty$const),
+                ),
+              ],
+              listPrepend(
+                [
+                  "Pass",
+                  /* @__PURE__ */ listPrepend(
+                    "start",
+                    listPrepend("end", $List$Empty$const),
+                  ),
+                ],
+                listPrepend(
+                  [
+                    "Screen",
+                    /* @__PURE__ */ listPrepend(
+                      "start",
+                      listPrepend("end", $List$Empty$const),
+                    ),
+                  ],
+                  listPrepend(
+                    [
+                      "Shot",
+                      /* @__PURE__ */ listPrepend(
+                        "start",
+                        listPrepend("hoop", $List$Empty$const),
+                      ),
+                    ],
+                    $List$Empty$const,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
   ),
 );

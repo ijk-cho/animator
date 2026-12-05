@@ -61,11 +61,15 @@ fn builtins() -> Bindings {
 // Every record type's constructor, taking one argument per field. The field
 // names come from the evaluator's constructors table, which also tells
 // field access how to read them back. A constructor accepts any values, so it
-// never errors.
+// never errors. A record with no fields, such as Court, is a value rather than a
+// function, so draw code writes it as plain `Court`, as in Gleam.
 fn constructors() -> List(#(String, Value)) {
   list.map(evaluator.constructors, fn(entry: evaluator.Constructor) {
-    let #(tag, fields) = entry
-    builtin(tag, list.length(fields), fn(args) { Ok(VData(tag, args)) })
+    case entry {
+      #(tag, []) -> #(tag, VData(tag, []))
+      #(tag, fields) ->
+        builtin(tag, list.length(fields), fn(args) { Ok(VData(tag, args)) })
+    }
   })
 }
 

@@ -9,7 +9,7 @@ import gleam/int
 import gleam/list
 import gleam/result
 import limits
-import shape.{type Path, type Point, type Shape, Line, Path, Point}
+import shape.{type Path, type Point, type Shape, Court, Defense, Dribble, Line, Pass, Path, Player, Point, Screen, Shot}
 
 /// Call the program's draw function on shape_slider, returning its list of
 /// paths or the evaluation error, so the app can show failures.
@@ -53,6 +53,37 @@ fn to_shape(v: Value) -> Result(Shape, EvalError) {
       use b <- result.try(to_point(end))
       Ok(Line(a, b))
     }
+    VData("Court", []) -> Ok(Court)
+    VData("Player", [position, VInt(number)]) -> {
+      use p <- result.try(to_point(position))
+      Ok(Player(p, number))
+    }
+    VData("Defense", [inner]) -> {
+      use s <- result.try(to_shape(inner))
+      Ok(Defense(s))
+    }
+    VData("Dribble", [start, end]) -> {
+      use a <- result.try(to_point(start))
+      use b <- result.try(to_point(end))
+      Ok(Dribble(a, b))
+    }
+    VData("Pass", [start, end]) -> {
+      use a <- result.try(to_point(start))
+      use b <- result.try(to_point(end))
+      Ok(Pass(a, b))
+    }
+    VData("Screen", [start, end]) -> {
+      use a <- result.try(to_point(start))
+      use b <- result.try(to_point(end))
+      Ok(Screen(a, b))
+    }
+    VData("Shot", [start, hoop]) -> {
+      use a <- result.try(to_point(start))
+      use h <- result.try(to_point(hoop))
+      Ok(Shot(a, h))
+    }
+    VData("Player", _) ->
+      Error(BadDrawing("a Player needs a Point and an Int number"))
     _ -> Error(BadDrawing("a Path's shape must be a recognized shape"))
   }
 }

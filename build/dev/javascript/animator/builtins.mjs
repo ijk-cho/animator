@@ -221,13 +221,19 @@ function constructors() {
   return $list.map(
     $evaluator.constructors,
     (entry) => {
-      let tag = entry[0];
-      let fields = entry[1];
-      return builtin(
-        tag,
-        $list.length(fields),
-        (args) => { return new Ok(new VData(tag, args)); },
-      );
+      let $ = entry[1];
+      if ($ instanceof $Empty) {
+        let tag = entry[0];
+        return [tag, new VData(tag, $List$Empty$const)];
+      } else {
+        let tag = entry[0];
+        let fields = $;
+        return builtin(
+          tag,
+          $list.length(fields),
+          (args) => { return new Ok(new VData(tag, args)); },
+        );
+      }
     },
   );
 }

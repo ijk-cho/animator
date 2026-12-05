@@ -15,7 +15,18 @@ import {
 } from "./gleam.mjs";
 import * as $limits from "./limits.mjs";
 import * as $shape from "./shape.mjs";
-import { Line, Path, Point } from "./shape.mjs";
+import {
+  Defense,
+  Dribble,
+  Line,
+  Pass,
+  Path,
+  Player,
+  Point,
+  Screen,
+  Shot,
+  Shape$Court$const,
+} from "./shape.mjs";
 
 function to_point(v) {
   if (v instanceof VData) {
@@ -53,26 +64,121 @@ function to_shape(v) {
   if (v instanceof VData) {
     let $ = v.fields;
     if ($ instanceof $Empty) {
-      return new Error(
-        new BadDrawing("a Path's shape must be a recognized shape"),
-      );
-    } else {
-      let $1 = $.tail;
-      if ($1 instanceof $Empty) {
+      let $1 = v.tag;
+      if ($1 === "Court") {
+        return new Ok(Shape$Court$const);
+      } else if ($1 === "Player") {
+        return new Error(
+          new BadDrawing("a Player needs a Point and an Int number"),
+        );
+      } else {
         return new Error(
           new BadDrawing("a Path's shape must be a recognized shape"),
         );
-      } else if ($1.tail instanceof $Empty && v.tag === "Line") {
-        let start = $.head;
-        let end = $1.head;
-        return $result.try$(
-          to_point(start),
-          (a) => {
+      }
+    } else {
+      let $1 = $.tail;
+      if ($1 instanceof $Empty) {
+        let $2 = v.tag;
+        if ($2 === "Defense") {
+          let inner = $.head;
+          return $result.try$(
+            to_shape(inner),
+            (s) => { return new Ok(new Defense(s)); },
+          );
+        } else if ($2 === "Player") {
+          return new Error(
+            new BadDrawing("a Player needs a Point and an Int number"),
+          );
+        } else {
+          return new Error(
+            new BadDrawing("a Path's shape must be a recognized shape"),
+          );
+        }
+      } else if ($1.tail instanceof $Empty) {
+        let $2 = v.tag;
+        if ($2 === "Line") {
+          let start = $.head;
+          let end = $1.head;
+          return $result.try$(
+            to_point(start),
+            (a) => {
+              return $result.try$(
+                to_point(end),
+                (b) => { return new Ok(new Line(a, b)); },
+              );
+            },
+          );
+        } else if ($2 === "Player") {
+          let $3 = $1.head;
+          if ($3 instanceof VInt) {
+            let position = $.head;
+            let number = $3[0];
             return $result.try$(
-              to_point(end),
-              (b) => { return new Ok(new Line(a, b)); },
+              to_point(position),
+              (p) => { return new Ok(new Player(p, number)); },
             );
-          },
+          } else {
+            return new Error(
+              new BadDrawing("a Player needs a Point and an Int number"),
+            );
+          }
+        } else if ($2 === "Dribble") {
+          let start = $.head;
+          let end = $1.head;
+          return $result.try$(
+            to_point(start),
+            (a) => {
+              return $result.try$(
+                to_point(end),
+                (b) => { return new Ok(new Dribble(a, b)); },
+              );
+            },
+          );
+        } else if ($2 === "Pass") {
+          let start = $.head;
+          let end = $1.head;
+          return $result.try$(
+            to_point(start),
+            (a) => {
+              return $result.try$(
+                to_point(end),
+                (b) => { return new Ok(new Pass(a, b)); },
+              );
+            },
+          );
+        } else if ($2 === "Screen") {
+          let start = $.head;
+          let end = $1.head;
+          return $result.try$(
+            to_point(start),
+            (a) => {
+              return $result.try$(
+                to_point(end),
+                (b) => { return new Ok(new Screen(a, b)); },
+              );
+            },
+          );
+        } else if ($2 === "Shot") {
+          let start = $.head;
+          let hoop = $1.head;
+          return $result.try$(
+            to_point(start),
+            (a) => {
+              return $result.try$(
+                to_point(hoop),
+                (h) => { return new Ok(new Shot(a, h)); },
+              );
+            },
+          );
+        } else {
+          return new Error(
+            new BadDrawing("a Path's shape must be a recognized shape"),
+          );
+        }
+      } else if (v.tag === "Player") {
+        return new Error(
+          new BadDrawing("a Player needs a Point and an Int number"),
         );
       } else {
         return new Error(

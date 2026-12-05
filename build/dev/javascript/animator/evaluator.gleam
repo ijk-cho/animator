@@ -32,6 +32,14 @@ pub const constructors: List(Constructor) = [
   #("Point", ["x", "y"]),
   #("Line", ["start", "end"]),
   #("Path", ["shape", "start", "end", "thickness"]),
+  // Basketball play shapes (the extension; see extension.txt).
+  #("Court", []),
+  #("Player", ["position", "number"]),
+  #("Defense", ["shape"]),
+  #("Dribble", ["start", "end"]),
+  #("Pass", ["start", "end"]),
+  #("Screen", ["start", "end"]),
+  #("Shot", ["start", "hoop"]),
 ]
 
 /// The name-to-value bindings of a local frame (an immutable Gleam Dict).

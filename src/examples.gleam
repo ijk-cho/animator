@@ -93,4 +93,25 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
 }
 ",
   ),
+  #(
+    "basketball_play",
+    "// 1 dribbles to the left wing and passes to 3, 2 screens X3, and 3 shoots.
+// Move the shape slider to change where 3 shoots from.
+fn draw(shape_slider: Int) -> List(Path) {
+  let hoop = Point(0, -330)
+  let shooter = Point(200 + shape_slider * 2, 50)
+  [
+    Path(Court, 0, 10, 2),
+    Path(Player(Point(0, 250), 1), 10, 14, 3),
+    Path(Player(Point(150, -250), 2), 10, 14, 3),
+    Path(Player(shooter, 3), 10, 14, 3),
+    Path(Defense(Player(Point(250, -40), 3)), 14, 18, 3),
+    Path(Dribble(Point(0, 250), Point(-250, 50)), 20, 35, 3),
+    Path(Pass(Point(-250, 50), shooter), 35, 42, 3),
+    Path(Screen(Point(150, -250), Point(230, -90)), 42, 52, 3),
+    Path(Shot(shooter, hoop), 55, 65, 3),
+  ]
+}
+",
+  ),
 ]
